@@ -85,3 +85,40 @@
   },
   
 ]
+// Get existing cart from localStorage or start with an empty array
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+// Runs on <body onload="getInfo()"> in product.html
+function getInfo() {
+  let display = document.getElementById('display');
+  if (!display) return; // Prevents errors when Project.js loads on cart.html
+
+  // Higher-order function (.map) to generate HTML cards for every product
+  display.innerHTML = products.map(product => `
+    <div class="card">
+      <img class="card-img-top" src="${product.image}" alt="${product.name}" />
+      <div class="card-body">
+        <h4 class="card-title">${product.name}</h4>
+        <p class="card-text">₦${product.price.toFixed(2)}</p>
+        <button onclick="addToCart(${product.id})">Add to cart</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Adds a product to the cart array and saves to localStorage
+function addToCart(productId) {
+  // Higher-order function (.find) to locate the clicked product
+  let selectedProduct = products.find(item => item.id === productId);
+  let existingItem = cart.find(item => item.id === productId);
+
+  if (existingItem) {
+    existingItem.quantity += 1;
+  } else {
+    cart.push({ ...selectedProduct, quantity: 1 });
+  }
+
+  localStorage.setItem('cart', JSON.stringify(cart));
+  alert(`${selectedProduct.name} added to cart!`);
+}
+
