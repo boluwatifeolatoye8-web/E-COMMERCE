@@ -22,7 +22,7 @@ let cart = JSON.parse(localStorage.getItem('cart')) || [
   { name: 'Sample Item 2', price: 3500, quantity: 1 }
 ];
 
-let shippingFee = 1500; // Set your shipping fee in Naira (₦)
+let shippingFee = 700; // Set your shipping fee in Naira (₦)
 
 // 3. Function to display cart items and calculate totals
 function renderCart() {
