@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products | Nuvora</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="getInfo()">
+    <div class="announcement-bar">
+        <p>Free shipping on orders over ₦50,000</p>
+        <div>
+            <a href="#">Track order</a>
+            <a href="#">Help center</a>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+            <a class="brand" href="product.html" aria-label="Nuvora home">
+                <span class="brand-mark">N</span>
+                <span>Nuvora</span>
+            </a>
+            <form class="search-form" role="search" action="product.html">
+                <span class="search-icon" aria-hidden="true"></span>
+                <input type="search" name="search" placeholder="Search products, categories..." aria-label="Search products">
+                <button type="submit">Search</button>
+            </form>
+            <div class="nav-links">
+                <a class="active" href="product.html">Shop</a>
+                <a href="cart.html">Cart</a>
+            </div>
+            <div class="nav-actions">
+                <a class="cart-button" href="cart.html" aria-label="View shopping cart">
+                    <span class="cart-icon" aria-hidden="true"></span>
+                    <span>Cart</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="catalog all-products-catalog">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">Explore the collection</span>
+                    <h2>All products</h2>
+                </div>
+                <a class="view-all" href="product.html">Back to home <span aria-hidden="true">←</span></a>
+            </div>
+            <div id="display"></div>
+        </section>
+    </main>
+
+    <script src="Product.js"></script>
+</body>
+</html>
