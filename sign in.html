@@ -3,14 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Sign In | Nuvora</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <p id="errorMsg">Invalid input</p>
-    <label for="">Email</label>
-    <input type="email" id="email">
-    <label for="">Password</label>
-    <input type="password" id="password">
-    <Button type="button" onclick="signIn()">sign in</Button>
+<body class="auth-page">
+    <main class="auth-card">
+        <a class="brand auth-brand" href="product.html"><span class="brand-mark">N</span><span>Nuvora</span></a>
+        <div class="auth-heading">
+            <span class="eyebrow">Welcome back</span>
+            <h1>Sign in to Nuvora</h1>
+            <p>Continue where you left off.</p>
+        </div>
+        <p id="errorMsg" class="error-message">Invalid input</p>
+        <form class="auth-form" onsubmit="event.preventDefault(); signIn();">
+            <div class="field"><label for="email">Email address</label><input type="email" id="email" placeholder="you@example.com"></div>
+            <div class="field"><label for="password">Password</label><input type="password" id="password" placeholder="Enter your password"></div>
+            <button type="submit" class="primary-button">Sign in</button>
+        </form>
+        <p class="auth-switch">New to Nuvora? <a href="signup.html">Create an account</a></p>
+    </main>
+    <script src="signin.js"></script>
 </body>
 </html>
