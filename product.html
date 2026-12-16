@@ -3,18 +3,99 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Nuvora Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body onload="getInfo()">
-    <!-- <div class="card">
-        <img class="card-img-top" src="" alt="Title" />
-        <div class="card-body">
-            <h4 class="card-title">Title</h4>
-            <p class="card-text">Text</p>
-            <button>Add to cart</button>
+    <div class="announcement-bar">
+        <p>Free shipping on orders over ₦50,000</p>
+        <div>
+            <a href="#">Track order</a>
+            <a href="#">Help center</a>
         </div>
-    </div> -->
-    <div id="display" ></div>
+    </div>
+
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+            <a class="brand" href="product.html" aria-label="Nuvora home">
+                <span class="brand-mark">N</span>
+                <span>Nuvora</span>
+            </a>
+            <form class="search-form" role="search" action="product.html">
+                <span class="search-icon" aria-hidden="true"></span>
+                <input type="search" name="search" placeholder="Search products, categories..." aria-label="Search products">
+                <button type="submit">Search</button>
+            </form>
+            <div class="nav-links">
+                <a class="active" href="product.html">Shop</a>
+                <a href="cart.html">Cart</a>
+            </div>
+            <div class="nav-actions">
+                <a class="cart-button" href="cart.html" aria-label="View shopping cart">
+                    <span class="cart-icon" aria-hidden="true"></span>
+                    <span>Cart</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-copy">
+                <span class="eyebrow">New season / 2026</span>
+                <h1>Elevate your <span>everyday.</span></h1>
+                <p>Discover carefully selected essentials that bring better design, technology, and comfort into your daily life.</p>
+                <div class="hero-actions">
+                    <a class="hero-link" href="#catalog">Shop now <span aria-hidden="true">→</span></a>
+                    <a class="hero-secondary" href="#catalog">View collection</a>
+                </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <span class="hero-orb orb-one"></span>
+                <span class="hero-orb orb-two"></span>
+                <span class="hero-product hero-product-main"></span>
+                <span class="hero-product hero-product-small"></span>
+                <span class="hero-grid"></span>
+            </div>
+        </section>
+
+        <section class="category-strip" aria-label="Product categories">
+            <a class="category-pill active-category" href="#catalog"><span>✦</span> All products</a>
+            <a class="category-pill" href="#catalog"><span>◉</span> Electronics</a>
+            <a class="category-pill" href="#catalog"><span>◈</span> Home & kitchen</a>
+            <a class="category-pill" href="#catalog"><span>♙</span> Accessories</a>
+            <a class="category-pill" href="#catalog"><span>⌁</span> Sports & outdoors</a>
+        </section>
+
+        <section class="benefit-row" aria-label="Store benefits">
+            <article>
+                <span class="benefit-icon">↗</span>
+                <div><strong>Fast delivery</strong><p>Nationwide in 2–5 days</p></div>
+            </article>
+            <article>
+                <span class="benefit-icon">◇</span>
+                <div><strong>Secure checkout</strong><p>Protected payments</p></div>
+            </article>
+            <article>
+                <span class="benefit-icon">↻</span>
+                <div><strong>Easy returns</strong><p>30-day return policy</p></div>
+            </article>
+        </section>
+
+        <section class="catalog" id="catalog">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">Handpicked essentials</span>
+                    <h2>Trending now</h2>
+                </div>
+                <a class="view-all" href="all-products.html" title="View all products">View all <span aria-hidden="true">→</span></a>
+            </div>
+            <div id="display"></div>
+        </section>
+    </main>
 
     <script src="Product.js"></script>
 </body>
