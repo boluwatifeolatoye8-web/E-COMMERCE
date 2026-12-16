@@ -1,4 +1,4 @@
-[
+const products = [
   {
     "id": 1,
     "name": "Wireless Noise-Canceling Headphones",
