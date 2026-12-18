@@ -11,16 +11,14 @@
 let cartItem = document.getElementById('cartItem');
 let subTotal = document.getElementById('subTotal');
 let Total = document.getElementById('total');
+let shippingCost = document.getElementById('shippingCost');
 let checkBtn = document.getElementById('checkBtn');
 let order = document.getElementById('order');
 let displayArea = document.getElementById('displayOrder');
 let closeBtn = document.getElementById('closeBtn');
 
-// 2. Get cart array from localStorage (or use sample items if empty for testing)
-let cart = JSON.parse(localStorage.getItem('cart')) || [
-  { name: 'Sample Item 1', price: 5000, quantity: 2 },
-  { name: 'Sample Item 2', price: 3500, quantity: 1 }
-];
+// 2. Get cart array from localStorage or start with an empty cart
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
 
 let shippingFee = 700; // Set your shipping fee in Naira (₦)
 
@@ -29,13 +27,44 @@ function renderCart() {
   // Create a container for the list of items so we don't wipe out the subtotal/button
   let itemsList = document.createElement('div');
 
-  // Higher-order function (.forEach) to loop through the array and display items
+  if (cart.length === 0) {
+    let emptyMessage = document.createElement('p');
+    emptyMessage.className = 'cart-empty';
+    emptyMessage.textContent = 'Your cart is empty.';
+    itemsList.appendChild(emptyMessage);
+  }
+
   cart.forEach((item, index) => {
     let itemDiv = document.createElement('div');
-    itemDiv.innerHTML = `
-      <p><strong>${item.name}</strong> - ₦${item.price} x ${item.quantity} 
-      <button onclick="removeItem(${index})">Remove</button></p>
-    `;
+    itemDiv.className = 'cart-item';
+
+    if (item.image) {
+      let image = document.createElement('img');
+      image.className = 'cart-item-image';
+      image.src = item.image;
+      image.alt = item.name;
+      itemDiv.appendChild(image);
+    }
+
+    let details = document.createElement('div');
+    details.className = 'cart-item-details';
+
+    let name = document.createElement('p');
+    let itemName = document.createElement('strong');
+    itemName.textContent = item.name;
+    name.appendChild(itemName);
+
+    let price = document.createElement('p');
+    price.className = 'cart-item-price';
+    price.textContent = `₦${item.price} x ${item.quantity}`;
+
+    let removeButton = document.createElement('button');
+    removeButton.type = 'button';
+    removeButton.textContent = 'Remove';
+    removeButton.addEventListener('click', () => removeItem(index));
+
+    details.append(name, price, removeButton);
+    itemDiv.appendChild(details);
     itemsList.appendChild(itemDiv);
   });
 
@@ -52,6 +81,7 @@ function renderCart() {
   // Update the HTML text
   subTotal.textContent = `₦${calculatedSubTotal}`;
   Total.textContent = `₦${calculatedTotal}`;
+  shippingCost.textContent = `₦${calculatedSubTotal > 0 ? shippingFee : 0}`;
 }
 
 // 4. Function to remove an item using .filter()
