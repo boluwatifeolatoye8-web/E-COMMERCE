@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Cart | Nuvora</title>
+    <title>Your Cart</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
@@ -12,9 +12,8 @@
 <body>
     <header class="site-header">
         <nav class="navbar" aria-label="Main navigation">
-            <a class="brand" href="product.html">
+            <a class="brand" href="product.html" aria-label="Store home">
                 <span class="brand-mark">N</span>
-                <span>Nuvora</span>
             </a>
             <div class="nav-links">
                 <a href="product.html">Shop</a>
@@ -33,7 +32,7 @@
             <aside class="cart-summary">
                 <h2>Order summary</h2>
                 <p><span>Subtotal</span> <strong id="subTotal">₦0</strong></p>
-                <p><span>Shipping</span> <strong>₦700</strong></p>
+                <p><span>Shipping</span> <strong id="shippingCost">₦0</strong></p>
                 <div class="summary-total">
                     <span>Total</span>
                     <strong id="total">₦0</strong>
@@ -51,7 +50,6 @@
             </div>
         </div>
 
-        <script src="Product.js"></script>
         <script src="cart.js"></script>
         <script src="auth.js"></script>
     </main>
