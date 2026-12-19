@@ -19,6 +19,8 @@ const signIn = () => {
     if (!found) {
       errorMsg.innerText = 'Invalid email or password.';
       errorMsg.style.display = "block";
+      document.getElementById('email').value = '';
+      document.getElementById('password').value = '';
       setTimeout(() => {
         errorMsg.style.display = "none";
       }, 5000);
