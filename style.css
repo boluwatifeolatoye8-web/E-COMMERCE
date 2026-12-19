@@ -781,6 +781,7 @@ button, input { font: inherit; }
     display: grid;
     place-items: center;
     padding: 32px 20px;
+    overflow-x: hidden;
     background:
         radial-gradient(ellipse at 12% 18%, rgba(84, 105, 181, 0.18), transparent 34%),
         radial-gradient(ellipse at 88% 82%, rgba(67, 118, 144, 0.12), transparent 32%),
@@ -1111,9 +1112,9 @@ button, input { font: inherit; }
     .section-heading { align-items: start; }
     .catalog-actions { align-items: flex-end; flex-direction: column; gap: 12px; }
     .catalog h2 { font-size: 29px; }
-    .auth-page { padding: 10px; }
+    .auth-page { padding: 6px; }
     .auth-layout { border-radius: 20px; }
-    .auth-showcase { gap: 12px; padding: 18px 18px 14px; }
+    .auth-showcase { gap: 12px; padding: 18px 18px 12px; }
     .auth-showcase-brand .brand-mark { width: 36px; height: 36px; }
     .showcase-kicker { margin-bottom: 8px; padding: 6px 9px; font-size: 10px; }
     .auth-showcase-copy { margin-top: 4px; }
@@ -1125,7 +1126,7 @@ button, input { font: inherit; }
     .showcase-photo-side { height: 58px; margin-bottom: 5px; }
     .showcase-photo-small { height: 50px; margin-bottom: 10px; }
     .showcase-footer { display: none; }
-    .auth-card { padding: 24px 18px 20px; }
+    .auth-card { padding: 24px 18px 14px; }
     .auth-heading { margin-bottom: 16px; }
     .auth-heading h1 { font-size: 26px; }
     .auth-heading p { margin-top: 6px; font-size: 12px; }
@@ -1138,6 +1139,23 @@ button, input { font: inherit; }
     .auth-switch { margin-top: 14px; padding-top: 12px; font-size: 12px; }
     .cart-item { align-items: flex-start; }
     .cart-item-details { align-items: flex-start; flex-direction: column; gap: 8px; }
+}
+
+@media (max-width: 360px) {
+    .auth-showcase { gap: 8px; padding: 12px 14px; }
+    .auth-showcase-brand .brand-mark { width: 32px; height: 32px; }
+    .auth-showcase-copy { margin-top: 0; }
+    .auth-showcase-copy p,
+    .showcase-gallery { display: none; }
+    .showcase-kicker { margin-bottom: 5px; }
+    .auth-showcase-copy h2 { font-size: 24px; }
+    .auth-card { padding: 16px 14px 12px; }
+    .auth-heading { margin-bottom: 12px; }
+    .auth-heading h1 { font-size: 24px; }
+    .auth-form { gap: 8px; }
+    .field input { height: 38px; }
+    .auth-form .primary-button { height: 40px; }
+    .auth-switch { margin-top: 10px; padding-top: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
