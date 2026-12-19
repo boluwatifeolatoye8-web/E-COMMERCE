@@ -18,7 +18,12 @@ let displayArea = document.getElementById('displayOrder');
 let closeBtn = document.getElementById('closeBtn');
 
 // 2. Get cart array from localStorage or start with an empty cart
-let cart = JSON.parse(localStorage.getItem('cart')) || [];
+let cartItems = JSON.parse(localStorage.getItem('cart')) || [];
+cartItems = cartItems.map(item => {
+  let product = products.find(product => product.id === item.id);
+  return product ? { ...item, image: product.image } : item;
+});
+localStorage.setItem('cart', JSON.stringify(cartItems));
 
 let shippingFee = 700; // Set your shipping fee in Naira (₦)
 
@@ -27,14 +32,14 @@ function renderCart() {
   // Create a container for the list of items so we don't wipe out the subtotal/button
   let itemsList = document.createElement('div');
 
-  if (cart.length === 0) {
+  if (cartItems.length === 0) {
     let emptyMessage = document.createElement('p');
     emptyMessage.className = 'cart-empty';
     emptyMessage.textContent = 'Your cart is empty.';
     itemsList.appendChild(emptyMessage);
   }
 
-  cart.forEach((item, index) => {
+  cartItems.forEach((item, index) => {
     let itemDiv = document.createElement('div');
     itemDiv.className = 'cart-item';
 
@@ -72,7 +77,7 @@ function renderCart() {
   cartItem.prepend(itemsList);
 
   // Higher-order function (.reduce) to calculate the subtotal
-  let calculatedSubTotal = cart.reduce((sum, item) => {
+  let calculatedSubTotal = cartItems.reduce((sum, item) => {
     return sum + (item.price * item.quantity);
   }, 0);
 
@@ -86,14 +91,14 @@ function renderCart() {
 
 // 4. Function to remove an item using .filter()
 function removeItem(indexToRemove) {
-  cart = cart.filter((_, index) => index !== indexToRemove);
-  localStorage.setItem('cart', JSON.stringify(cart));
+  cartItems = cartItems.filter((_, index) => index !== indexToRemove);
+  localStorage.setItem('cart', JSON.stringify(cartItems));
   location.reload(); // Refresh to update the view
 }
 
 // 5. Checkout button event listener
 checkBtn.addEventListener('click', () => {
-  if (cart.length === 0) {
+  if (cartItems.length === 0) {
     alert('Your cart is empty!');
     return;
   }
@@ -102,7 +107,7 @@ checkBtn.addEventListener('click', () => {
   order.style.display = 'block';
 
   // Higher-order function (.map) to format the receipt summary
-  let receiptHTML = cart.map(item => 
+  let receiptHTML = cartItems.map(item =>
     `<p>${item.name} (${item.quantity}) - ₦${item.price * item.quantity}</p>`
   ).join('');
 
