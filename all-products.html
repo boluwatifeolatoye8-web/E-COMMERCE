@@ -23,9 +23,9 @@
             <a class="brand" href="product.html" aria-label="Store home">
                 <span class="brand-mark">N</span>
             </a>
-            <form class="search-form" role="search" action="product.html">
+            <form class="search-form" role="search" action="product.html" onsubmit="searchProducts(); return false;">
                 <span class="search-icon" aria-hidden="true"></span>
-                <input type="search" name="search" placeholder="Search products, categories..." aria-label="Search products">
+                <input type="search" id="searchInput" name="search" placeholder="Search products, categories..." aria-label="Search products" oninput="searchProducts()">
                 <button type="submit">Search</button>
             </form>
             <div class="nav-links">
@@ -48,7 +48,16 @@
                     <span class="eyebrow">Explore the collection</span>
                     <h2>All products</h2>
                 </div>
-                <a class="view-all" href="product.html">Back to home <span aria-hidden="true">←</span></a>
+                <div class="catalog-actions">
+                    <label class="sort-control">Sort by price
+                        <select id="sortOrder" onchange="sortProducts(this.value)">
+                            <option value="default">Featured</option>
+                            <option value="ascending">Price: Low to high</option>
+                            <option value="descending">Price: High to low</option>
+                        </select>
+                    </label>
+                    <a class="view-all" href="product.html">Back to home <span aria-hidden="true">←</span></a>
+                </div>
             </div>
             <div id="display"></div>
         </section>
