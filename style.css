@@ -1131,7 +1131,7 @@ button, input { font: inherit; }
     .auth-page { padding: 16px 12px; }
     .auth-layout { width: min(560px, 100%); min-height: 0; grid-template-columns: 1fr; }
     .auth-layout { grid-template-areas: "showcase" "card"; }
-    .auth-layout.is-swapped { grid-template-areas: "card" "showcase"; }
+    .auth-layout.is-swapped { grid-template-areas: "showcase" "card"; }
     .auth-showcase { gap: 16px; padding: 22px 26px 18px; }
     .auth-showcase-copy { margin-top: 8px; }
     .auth-showcase-copy h2 { max-width: 430px; font-size: clamp(27px, 5.8vw, 34px); }
@@ -1141,8 +1141,7 @@ button, input { font: inherit; }
     .showcase-photo-small { height: 68px; }
     .showcase-footer span:last-child { display: none; }
     .auth-card { padding: 24px 26px 22px; border-top: 1px solid var(--line); border-left: 0; }
-    .auth-layout.is-swapped .auth-card { border: 0; }
-    .auth-layout.is-swapped .auth-showcase { border-top: 1px solid var(--line); }
+    .auth-layout.is-swapped .auth-card { border: 0; border-top: 1px solid var(--line); }
     .hero { width: calc(100% - 32px); min-height: 400px; grid-template-columns: 1fr; margin: 20px auto 48px; }
     .hero-copy { padding: 48px 28px; }
     .hero h1 { font-size: 44px; }
@@ -1200,8 +1199,7 @@ button, input { font: inherit; }
     .auth-showcase { gap: 8px; padding: 12px 14px; }
     .auth-showcase-brand .brand-mark { width: 32px; height: 32px; }
     .auth-showcase-copy { margin-top: 0; }
-    .auth-showcase-copy p,
-    .showcase-gallery { display: none; }
+    .auth-showcase-copy p { display: none; }
     .showcase-kicker { margin-bottom: 5px; }
     .auth-showcase-copy h2 { font-size: 21px; }
     .auth-heading h1 { font-size: 21px; }
